@@ -1,24 +1,19 @@
 import Image from 'next/image';
-import { Calendar, Code, Play } from 'lucide-react';
+import { ChevronDown, Code, Play } from 'lucide-react';
 import { Tilt } from '@/components/tilt';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader } from '@/components/ui/card';
 import { formatMonthYear } from '@/lib/date';
 import type { Project } from '@/utils/contentfulClient';
 
 const ProjectCard = ({ project }: { project: Project }) => {
-  const { projectImage, title, projectDescription, githubLink, demoLink, techStack, date } = project;
+  const { projectImage, title, projectDescription = '', githubLink, demoLink, techStack, date } = project;
   const formattedDate = date && formatMonthYear(date);
   const imageURL = `https:${projectImage.fields.file.url}`; //contentful formats the url without the protocol
+  // The first sentence introduces the project; the rest folds away under "Details"
+  const [intro] = new Intl.Segmenter('en', { granularity: 'sentence' }).segment(projectDescription);
+  const details = projectDescription.slice(intro?.segment.length).trim();
   return (
     <Tilt className='h-full'>
       <Card
@@ -39,20 +34,29 @@ const ProjectCard = ({ project }: { project: Project }) => {
           />
         </a>
         <CardHeader className='pt-6'>
-          <CardTitle className='text-xl tracking-tight'>{title}</CardTitle>
-          {formattedDate && (
-            <CardAction>
-              <time
-                dateTime={date}
-                className='flex items-center gap-1.5 font-mono text-xs whitespace-nowrap text-muted-foreground'>
-                <Calendar className='size-3.5' />
+          {/* Title and date share a baseline, like the "Earlier work" cards */}
+          <div className='flex items-baseline justify-between gap-3'>
+            <h3 className='text-xl leading-tight font-semibold tracking-tight'>{title}</h3>
+            {formattedDate && (
+              <time dateTime={date} className='shrink-0 font-mono text-xs text-muted-foreground'>
                 {formattedDate}
               </time>
-            </CardAction>
+            )}
+          </div>
+          <CardDescription className='text-base'>{intro?.segment}</CardDescription>
+          {details && (
+            <details className='group/details text-sm text-muted-foreground'>
+              <Button asChild variant='ghost' size='xs' className='-ml-1.5 marker:hidden'>
+                <summary>
+                  Details<span className='sr-only'> about {title}</span>
+                  <ChevronDown className='transition-transform group-open/details:rotate-180' />
+                </summary>
+              </Button>
+              <p className='mt-1 leading-relaxed'>{details}</p>
+            </details>
           )}
-          <CardDescription className='text-base'>{projectDescription}</CardDescription>
         </CardHeader>
-        <CardContent className='flex-1 pt-5'>
+        <CardContent className='flex flex-1 items-end pt-5'>
           {!!techStack?.length && (
             <ul className='flex flex-wrap gap-2'>
               {techStack.map((el) => (
