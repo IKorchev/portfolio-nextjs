@@ -6,7 +6,6 @@ import Contact from '@/components/Footer/Contact';
 import Aboutme from '@/components/About/Aboutme';
 import Navbar from '@/components/Navbar/Navbar';
 import LandingSection from '@/components/LandingSection';
-import GTM from '@/components/GTM';
 import { EasterEggs } from '@/components/easter-eggs';
 import { MetalBackground } from '@/components/metal-background';
 import { PrintCV } from '@/components/print-cv';
@@ -37,7 +36,6 @@ export default async function Page() {
     const { profile, roles, skills, projects, about } = await getContent();
     return (
         <>
-            <GTM />
             {/* On paper the site is swapped for a plain CV */}
             <div className='print:hidden'>
                 <MetalBackground />
