@@ -118,13 +118,15 @@ export function ExperienceStory({
                   {company}
                 </p>
               )}
-              <ol ref={listRef} className='relative space-y-10'>
+              <div aria-hidden className='relative'>
                 {/* Starts at the first dot's center (top-1.5 + half its 11px) and ends at the last one */}
                 <span style={{ height: lineHeight }} className='absolute top-[11px] left-[5px] w-px bg-border' />
                 <motion.span
                   style={{ height: lineHeight, scaleY: progress }}
                   className='absolute top-[11px] left-[5px] w-px origin-top bg-primary'
                 />
+              </div>
+              <ol ref={listRef} className='relative space-y-10'>
                 {items.map((item, i) => (
                   <li key={item.key} className='relative pl-8'>
                     <TimelineDot progress={progress} stop={stops[i]} current={item.current} />

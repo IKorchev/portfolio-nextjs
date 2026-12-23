@@ -51,7 +51,7 @@ const LandingSection = ({ profile, roles, skills }: { profile: Profile; roles: R
                                 return (
                                     <li key={name}>
                                         <Badge variant='outline' className='gap-1.5 bg-card px-3 py-1.5 text-sm'>
-                                            <Icon className='size-4!' style={{ color }} />
+                                            <Icon aria-hidden className='size-4!' style={{ color }} />
                                             {name}
                                         </Badge>
                                     </li>
